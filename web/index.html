@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Tier ALB Health Check</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 50%, #0ea5e9 100%);
+      color: #0f172a;
+    }
+    .container {
+      width: 100%;
+      max-width: 640px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      border-top: 6px solid #10b981;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #1e3a8a, #0284c7, #0d9488);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.subtitle {
+      color: #475569;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tier-card {
+      padding: 14px;
+      border-radius: 14px;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+    .tier-1 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .tier-2 { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+    .tier-3 { background: linear-gradient(135deg, #10b981, #0d9488); }
+    .tier-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+    .tier-name { font-weight: 700; font-size: 0.95rem; }
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: Consolas, Monaco, monospace;
+    }
+    @media (max-width: 540px) {
+      .tiers { grid-template-columns: 1fr; }
+      .container { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">
+      <span class="dot"></span>
+      ASG Target Healthy
+    </div>
+    <h1>OK - ASG Instance Healthy</h1>
+    <p class="subtitle">
+      Traffic is flowing cleanly through the Application Load Balancer to Nginx on the private Auto Scaling EC2 instance.
+    </p>
+    <div class="tiers">
+      <div class="tier-card tier-1">
+        <div class="tier-label">Tier 1</div>
+        <div class="tier-name">Public ALB</div>
+      </div>
+      <div class="tier-card tier-2">
+        <div class="tier-label">Tier 2</div>
+        <div class="tier-name">Nginx + Flask</div>
+      </div>
+      <div class="tier-card tier-3">
+        <div class="tier-label">Tier 3</div>
+        <div class="tier-name">Private RDS</div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Region: <code>&lt;YOUR_AWS_REGION&gt;</code></span>
+      <span>DB Check: <code>/api/health</code></span>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Application logs & runtime files
+*.log
+app.log
+
+# Secrets, credentials & SSH keys
+*.pem
+*.key
+.env
+.env.*
+credentials.json
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
